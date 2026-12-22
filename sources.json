@@ -1,17 +1,17 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "platforms": {
     "x86_64-linux": {
       "asset": "misfortune-linux-x64.deb",
-      "hash": "sha256-XhxUlKchFz9gAWqq8tgmRz+Rzk64JCfmKNw9eFhwOrc="
+      "hash": "sha256-aU99fNzaefwrPgsEfddI9PSQfwjkDe/D8oZc3CVEKYg="
     },
     "aarch64-linux": {
       "asset": "misfortune-linux-arm64.deb",
-      "hash": "sha256-I+PlL62swfAL+62P6hW9uYuj/4Y6710dX61GSdu5Ruk="
+      "hash": "sha256-2qYfvhabBlGbv7qC5FcWTUqbomn3NY1wEOkHcSwVK4s="
     },
     "aarch64-darwin": {
       "asset": "misfortune-macos-arm64.dmg",
-      "hash": "sha256-bqJK8F8tWW5Pu3cnVe7BsO/CjRVBKQX/9NbHmkXjfDQ="
+      "hash": "sha256-Mpkov6fL2viQa4DQZwO8FpH85CeANmlVXWCvlEUaVA0="
     }
   }
 }
