@@ -1,5 +1,5 @@
 {
-  description = "Misfortune, a launcher built for Calamity Client (prebuilt release binaries)";
+  description = "Savior, a launcher built for Honor Client (prebuilt release binaries)";
 
   # The launcher's source is closed. This flake only repackages the binaries
   # published as GitHub releases of this repo; versions and hashes are pinned
@@ -71,7 +71,7 @@
           inherit (sources) version;
 
           src = pkgs.fetchurl {
-            url = "https://github.com/tragedy-mc/misfortune-releases/releases/download/v${sources.version}/${platform.asset}";
+            url = "https://github.com/honor-client/savior-releases/releases/download/v${sources.version}/${platform.asset}";
             inherit (platform) hash;
           };
 
@@ -95,7 +95,8 @@
             tarball = "tar -xzf $src -C source";
             # cargo-packager .deb: usr/bin, usr/lib/misfortune (resources), usr/share/{applications,icons}.
             deb = "dpkg-deb --fsys-tarfile $src | tar -x -C source --no-same-owner";
-            # cargo-packager .dmg (HFS+): Misfortune.app at the image root.
+            # cargo-packager .dmg (HFS+): one app at the image root, named after the
+            # launcher at the time (Savior.app; Honor Launcher.app up to 1.3.1).
             dmg = "(cd source && undmg $src)";
           }
           .${format}
@@ -124,22 +125,23 @@
             '';
             dmg = ''
               mkdir -p $out/Applications
-              cp -R Misfortune.app $out/Applications/
+              app=$(echo *.app)
+              cp -R "$app" $out/Applications/
               # A wrapper, not a symlink: launched via a symlink, gpui does not
               # see the app bundle and turns off system notifications.
-              makeWrapper $out/Applications/Misfortune.app/Contents/MacOS/misfortune $out/bin/misfortune
-              licenseDir=Misfortune.app/Contents/Resources
+              makeWrapper "$out/Applications/$app/Contents/MacOS/misfortune" $out/bin/misfortune
+              licenseDir="$app/Contents/Resources"
             '';
           }
           .${format}
           + ''
-            install -Dm644 -t $out/share/licenses/misfortune $licenseDir/LICENSE $licenseDir/THIRD_PARTY_NOTICES.txt
+            install -Dm644 -t $out/share/licenses/misfortune "$licenseDir/LICENSE" "$licenseDir/THIRD_PARTY_NOTICES.txt"
             runHook postInstall
           '';
 
           meta = {
-            description = "A launcher built for Calamity Client";
-            homepage = "https://github.com/tragedy-mc/misfortune-releases";
+            description = "A launcher built for Honor Client";
+            homepage = "https://github.com/honor-client/savior-releases";
             license = lib.licenses.unfree;
             sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
             platforms = systems;

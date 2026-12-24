@@ -5,7 +5,7 @@
 # .tar.gz for releases that predate the installers.
 set -euo pipefail
 
-repo="tragedy-mc/misfortune-releases"
+repo="honor-client/savior-releases"
 cd "$(dirname "$0")"
 
 api() {
