@@ -1,0 +1,41 @@
+name: Announce release on Discord
+
+# Posts each published release to Discord as one message: the release title as a
+# "# " header, then the release description underneath.
+# Needs the DISCORD_WEBHOOK_URL secret (Settings → Secrets and variables → Actions).
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  announce:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Post to Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          if [ -z "$DISCORD_WEBHOOK_URL" ]; then
+            echo "::error::DISCORD_WEBHOOK_URL secret is not set"
+            exit 1
+          fi
+
+          # Title falls back to the tag when the release has no name. Discord caps a
+          # message at 2000 characters, so a long description is cut short with "…".
+          payload=$(jq -c '
+            .release as $r
+            | ($r.name // "" | if . == "" then $r.tag_name else . end) as $title
+            | ($r.body // "" | gsub("\r"; "") | sub("^\\s+"; "") | sub("\\s+$"; "")) as $body
+            | ("# " + $title + (if $body == "" then "" else "\n" + $body end)) as $msg
+            | {
+                content: (if ($msg | length) > 2000 then $msg[0:1999] + "…" else $msg end),
+                allowed_mentions: { parse: [] }
+              }
+          ' "$GITHUB_EVENT_PATH")
+
+          curl --fail-with-body -sS -X POST \
+            -H "Content-Type: application/json" \
+            --data "$payload" \
+            "$DISCORD_WEBHOOK_URL"
