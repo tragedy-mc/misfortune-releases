@@ -93,7 +93,8 @@
           + {
             # Plain archive: misfortune, LICENSE and THIRD_PARTY_NOTICES.txt, no top-level directory.
             tarball = "tar -xzf $src -C source";
-            # cargo-packager .deb: usr/bin, usr/lib/misfortune (resources), usr/share/{applications,icons}.
+            # cargo-packager .deb: usr/bin, usr/lib/<name> (resources), usr/share/{applications,icons}.
+            # The binary is called savior in here and in the .dmg, misfortune up to 1.3.1.
             deb = "dpkg-deb --fsys-tarfile $src | tar -x -C source --no-same-owner";
             # cargo-packager .dmg (HFS+): one app at the image root, named after the
             # launcher at the time (Savior.app; Honor Launcher.app up to 1.3.1).
@@ -118,10 +119,10 @@
               licenseDir=.
             '';
             deb = ''
-              install -Dm755 usr/bin/misfortune $out/bin/misfortune
+              install -Dm755 usr/bin/* $out/bin/misfortune
               mkdir -p $out/share
               cp -r usr/share/applications usr/share/icons $out/share/
-              licenseDir=usr/lib/misfortune
+              licenseDir=$(echo usr/lib/*)
             '';
             dmg = ''
               mkdir -p $out/Applications
@@ -129,7 +130,8 @@
               cp -R "$app" $out/Applications/
               # A wrapper, not a symlink: launched via a symlink, gpui does not
               # see the app bundle and turns off system notifications.
-              makeWrapper "$out/Applications/$app/Contents/MacOS/misfortune" $out/bin/misfortune
+              exe=$(echo "$out/Applications/$app/Contents/MacOS/"*)
+              makeWrapper "$exe" $out/bin/misfortune
               licenseDir="$app/Contents/Resources"
             '';
           }
