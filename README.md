@@ -10,6 +10,8 @@ Custom menus · Movable HUD · Animated partner capes
 
 </div>
 
+> This repository has been archived. Check out the new repo link: [https://gitea.maariz.org/Honor-MC/](https://gitea.maariz.org/Honor-MC/)
+
 ---
 
 ## Why Honor?
